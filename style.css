@@ -96,6 +96,24 @@ footer {
 .animated {
   translate: 0;
   opacity: 1;
+
+  transition:
+    translate 600ms ease,
+    opacity 600ms ease;
+
+  transition-delay: 5ms;
+  transition-delay: random(0ms, 200ms);
+
+  @starting-style {
+    translate: 0 50px;
+    translate: 0 random(10px, 60px);
+    opacity: 0;
+  }
+}
+
+.animated-rotated {
+  translate: 0;
+  opacity: 1;
   rotate: 0;
 
   transition:
