@@ -78,18 +78,24 @@
         const rect = item.canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const ratio = clamp(window.devicePixelRatio || 1, 1, 2);
+        const pixelWidth = Math.round(rect.width * ratio);
+        const pixelHeight = Math.round(rect.height * ratio);
+        if (item.canvas.width === pixelWidth && item.canvas.height === pixelHeight && item.ratio === ratio) return;
+
         item.width = rect.width;
         item.height = rect.height;
+        item.ratio = ratio;
         item.pitch = item.height / rows;
         item.columns = Math.ceil(item.width / item.pitch) + 2;
-
-        const pixelWidth = Math.round(item.width * ratio);
-        const pixelHeight = Math.round(item.height * ratio);
-        if (item.canvas.width !== pixelWidth) item.canvas.width = pixelWidth;
-        if (item.canvas.height !== pixelHeight) item.canvas.height = pixelHeight;
+        item.canvas.width = pixelWidth;
+        item.canvas.height = pixelHeight;
         item.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        item.color = getComputedStyle(document.documentElement).getPropertyValue("--accent-color").trim() || item.color;
+        item.color = getComputedStyle(document.documentElement).getPropertyValue("--text-color").trim() || item.color;
         draw(item, reducedMotion.matches ? 0 : performance.now() / 1000);
+    }
+
+    function resizeAll() {
+        for (const item of items) resize(item);
     }
 
     let lastDraw = 0;
@@ -108,8 +114,6 @@
         resize(item);
         if (typeof ResizeObserver !== "undefined") {
             new ResizeObserver(() => resize(item)).observe(item.canvas);
-        } else {
-            window.addEventListener("resize", () => resize(item));
         }
         if (typeof IntersectionObserver !== "undefined") {
             new IntersectionObserver(([entry]) => {
@@ -117,6 +121,8 @@
             }).observe(item.canvas);
         }
     }
+
+    window.addEventListener("resize", resizeAll);
 
     if (!reducedMotion.matches) requestAnimationFrame(loop);
 })();

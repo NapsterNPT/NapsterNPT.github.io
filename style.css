@@ -10,23 +10,14 @@
   --warn-color: #ffab4c;
   --active-color: #72ff20;
 
-  --code-keyword-color: #569cd6;
-  --code-type-color: #a1ffe0;
-  --code-string-color: #ffeda1;
-  --code-comment-color: #cacaca80;
-  --code-func-color: #ff7085;
-
-  --container-color: oklch(from var(--background-color) calc(l * 1.2) c h / 0.75);
   --second-text-color: oklch(from var(--text-color) calc(l / 1.1) c h);
   --border-radius: 20px;
-  --second-border-radius: 10px;
 
   --dooted-background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="%231e1e1e"/><rect width="1" height="1" fill="%2333384a"/></svg>');
-  /*  --light-dooted-background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="%23f3f3f3"/><rect width="1" height="1" fill="%2333384a"/></svg>'); */
 
   /*  Liquid glass variables  */
-  --liquid-glass-background: rgba(255, 255, 255, 0.1);
-  --liquid-glass-background-dark: rgba(10, 10, 10, 0.1);
+  --liquid-glass-background-dark: rgba(255, 255, 255, 0.1);
+  --liquid-glass-background: rgba(10, 10, 10, 0.1);
   --liquid-glass-border: 1px solid rgba(255, 255, 255, 0.3);
   --liquid-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   --liquid-glass-blur: blur(5px);
@@ -64,21 +55,12 @@ a {
   color: var(--text-color);
 }
 
-.error_msg {
-  color:#ff6b6b;
-  font-size: 13px;
-}
-
 abbr {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-}
-
-button {
-  cursor: pointer;
 }
 
 header {
@@ -93,7 +75,7 @@ header {
   display: block;
 }
 
-.minecraft-container:has(+ .edge-bottom) {
+.projects-section:has(+ .edge-bottom) {
   margin-bottom: -2px;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
@@ -179,17 +161,6 @@ footer {
   background-color: var(--background-color);
 }
 
-.title {
-  margin-top: 50px;
-}
-
-.title-img{
-  margin-top: 50px;
-  width: 50%;
-  max-width: 1000px;
-  min-width: 350px;
-}
-
 .title-mask-wrap {
   mask-image: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0) 100%);
 }
@@ -228,145 +199,53 @@ footer {
   margin: 0 auto;
 }
 
-.main-container {
-  display: flex;
-  flex-wrap: wrap;
-  width: 80%;
-  margin: 75px auto;
-  gap: 50px;
-}
-
-.content-container h2 {
-  padding: 10px;
-}
-
-.button-container {
-  position: relative;
-  margin: 0 auto;
-  padding-left: 40px;
-}
-
-.button {
-  padding: 20px;
-  display: grid;
-  grid-template-areas:
-    "title"
-    "subtitle";
-  gap: 5px;
-  border-radius: 0 var(--border-radius) 0 0;
-  background: var(--liquid-glass-background);
-  border: var(--liquid-glass-border);
-  box-shadow: var(--liquid-glass-shadow);
-  backdrop-filter: var(--liquid-glass-blur);
-}
-
-.button p {
-  align-self: center;
-}
-
-.button-open-new {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 40px;
-  align-content: center;
-  border-radius: var(--border-radius) 0 0 var(--border-radius);
-  background: var(--liquid-glass-background-dark);
-  border: var(--liquid-glass-border);
-  border-right: 0;
-  box-shadow: var(--liquid-glass-shadow);
-  backdrop-filter: var(--liquid-glass-blur);
-}
-
-.button-icon {
-  position: absolute;
-  right: 0;
-  width: 100px;
-  border-radius: 0 0 var(--second-border-radius) var(--second-border-radius);
-  background: var(--liquid-glass-background-dark);
-  border: var(--liquid-glass-border);
-  border-top: 0;
-  box-shadow: var(--liquid-glass-shadow);
-  backdrop-filter: var(--liquid-glass-blur);
-}
-
-.other-container {
-  background-color: var(--text-color);
-}
-
-
-.exit-button {
-  position: fixed;
-  bottom: 10px;
-  right: 10px;
-  display: flex;
-  align-items: center;
-  padding: 10px;
-  border-radius: var(--border-radius);
-  background: var(--liquid-glass-background);
-  border: var(--liquid-glass-border);
-  box-shadow: var(--liquid-glass-shadow);
-  backdrop-filter: var(--liquid-glass-blur);
-}
-
-.exit-button svg {
-  margin-right: 10px;
-}
-
-/*  Minecraft section  */
-.minecraft-container {
+/*  Projects section  */
+.projects-section {
   background: var(--text-color);
 }
 
-.minecraft-container * {
+.projects-section * {
   color: var(--background-color);
 }
 
-/* Login */
-.g_id_signin {
-  width: min-content;
-  margin: 0 auto;
-  margin-top: 20px;
+/* Projects */
+
+.section-title {
+  margin-bottom: 50px;
 }
 
-.login_error_msg{
-  margin-top:15px;
-}
-
-/* Code */
-
-.card-container {
+.project-card {
   margin: 0 100px;
   display: flex;
   padding: 25px 0;
 }
 
-.card-image  {
+.project-badge {
   margin: 10px 5px;
   border: var(--liquid-glass-border);
   border-radius: var(--border-radius)
 }
 
-.card-button {
+.project-link {
   padding: 20px;
   text-align: left;
   width: 100%;
   min-height: 150px;
   border-radius: var(--border-radius);
-  background: var(--liquid-glass-background);
+  background: var(--liquid-glass-background-dark);
   border: var(--liquid-glass-border);
   box-shadow: var(--liquid-glass-shadow);
   backdrop-filter: var(--liquid-glass-blur);
+  z-index: 2;
 }
 
-.card-button-extra-container {
+.project-actions {
   margin-top: 15px;
   width: min-content;
   height: 100%;
 }
 
-.card-button-extra {
+.project-action {
   height: calc(50% - 5px);
   width: 50px;
   display: inline-block;
@@ -381,59 +260,9 @@ footer {
   backdrop-filter: var(--liquid-glass-blur);
 }
 
-.card-button-extra-spacer {
+.project-action-gap {
   height: 10px;
 }
-
-.code-container {
-  display: grid;
-  margin: 100px;
-  padding: 20px;
-  text-align: left;
-  background: var(--container-color);
-  border-radius: var(--second-border-radius);
-}
-
-.code {
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 0;
-  color: var(--text-color);
-  font-family: Consolas, monospace;
-  grid-column: 1 / -1;
-  grid-row: 1;
-}
-
-.copy {
-  position: sticky;
-  top: 10px;
-  right: 10px;
-  z-index: 1;
-  justify-self: end;
-  align-self: start;
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  padding: 10px;
-  cursor: pointer;
-  border-radius: var(--border-radius);
-  background: var(--liquid-glass-background);
-  border: var(--liquid-glass-border);
-  box-shadow: var(--liquid-glass-shadow);
-  backdrop-filter: var(--liquid-glass-blur);
-  grid-column: 1 / -1;
-  grid-row: 1;
-}
-
-.copy svg {
-  margin-right: 10px;
-}
-
-.keyword { color: var(--code-keyword-color); }
-.type { color: var(--code-type-color); }
-.string { color: var(--code-string-color); }
-.comment { color: var(--code-comment-color); font-style: italic; }
-.func { color: var(--code-func-color); }
 
 /*  Error 404  */
 .home-button {
@@ -444,7 +273,7 @@ footer {
   padding: 30px;
   cursor: pointer;
   border-radius: var(--border-radius);
-  background: var(--liquid-glass-background);
+  background: var(--liquid-glass-background-dark);
   border: var(--liquid-glass-border);
   box-shadow: var(--liquid-glass-shadow);
   backdrop-filter: var(--liquid-glass-blur);
@@ -456,5 +285,4 @@ footer {
 
 .sad-face {
   font-size: 200px;
-  margin-bottom: 100px;
 }
