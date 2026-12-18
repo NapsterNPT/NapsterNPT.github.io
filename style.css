@@ -143,7 +143,7 @@ footer {
   border: 1px solid var(--active-color) !important;
 }
 
-.archived svg, .active svg{
+.archived > svg, .active > svg{
   position: absolute;
   top: 10px;
   right: 10px;
@@ -219,8 +219,15 @@ footer {
   padding: 25px 50px;
 }
 
+.project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
 .project-badge {
-  margin: 10px 5px;
   border: var(--liquid-glass-border);
   border-radius: var(--border-radius)
 }
@@ -230,7 +237,7 @@ footer {
   padding: 20px;
   text-align: left;
   width: 100%;
-  min-height: 150px;
+  min-height: 200px;
   border-radius: var(--border-radius);
   background: var(--liquid-glass-background-dark);
   border: var(--liquid-glass-border);
@@ -239,13 +246,32 @@ footer {
   z-index: 2;
 }
 
+.project-link:has(.project-platform) .project-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
 .project-logo{
   border-radius: var(--border-radius);
   margin: auto 0;
   margin-right: 20px;
-  width: 108px;
-  height: 108px;
+  width: 160px;
+  height: 160px;
   object-fit: contain;
+}
+
+.project-platform {
+  background: var(--liquid-glass-background-dark);
+  border: var(--liquid-glass-border);
+  box-shadow: var(--liquid-glass-shadow);
+  border-radius: var(--border-radius);
+  padding: 5px 15px;
+  width: fit-content;
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
 }
 
 .project-actions {
