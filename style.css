@@ -257,8 +257,8 @@ footer {
   border-radius: var(--border-radius);
   margin: auto 0;
   margin-right: 20px;
-  width: 160px;
-  height: 160px;
+  width: 156px;
+  height: 156px;
   object-fit: contain;
 }
 
